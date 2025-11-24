@@ -29,10 +29,14 @@ dotnet add package Semi.Avalonia
 ```xml
 <!-- 在 App.axaml 中引用 -->
 <Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:semi="https://irihi.tech/semi">
     <Application.Styles>
-        <FluentTheme />
-        <StyleInclude Source="avares://Semi.Avalonia/Index.axaml"/>
+        <semi:SemiTheme Locale="zh-CN" />
+        <semi:SemiPopupAnimations />
+        <semi:ColorPickerSemiTheme />
+        <semi:DataGridSemiTheme />
+        <semi:TreeDataGridSemiTheme />
     </Application.Styles>
 </Application>
 ```
@@ -41,14 +45,25 @@ dotnet add package Semi.Avalonia
 
 ```bash
 dotnet add package Material.Avalonia
+# 可选：图标支持
+dotnet add package Material.Icons.Avalonia
 ```
 
 ```xml
 <!-- 在 App.axaml 中引用 -->
 <Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="clr-namespace:Material.Styles.Themes;assembly=Material.Styles"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia">
     <Application.Styles>
-        <MaterialTheme />
+        <!-- 基础主题（推荐） -->
+        <themes:MaterialTheme PrimaryColor="Purple" SecondaryColor="Indigo" />
+
+        <!-- 或使用自定义颜色 -->
+        <!-- <themes:CustomMaterialTheme PrimaryColor="#4BEB59" SecondaryColor="#04C9F0" /> -->
+
+        <!-- 图标支持（需要安装Material.Icons.Avalonia包） -->
+        <avalonia:MaterialIconStyles />
     </Application.Styles>
 </Application>
 ```
@@ -58,17 +73,23 @@ dotnet add package Material.Avalonia
 ```bash
 dotnet add package Ursa.Avalonia
 # 根据需要选择主题包
-dotnet add package Ursa.Themes.Semi  # Semi主题
+dotnet add package Ursa.Themes.Semi  # Semi主题（推荐）
 dotnet add package Ursa.Themes.Simple  # Simple主题
 ```
 
 ```xml
 <!-- 在 App.axaml 中引用 -->
 <Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:semi="https://irihi.tech/semi"
+             xmlns:u-semi="https://irihi.tech/ursa/themes/semi">
     <Application.Styles>
-        <FluentTheme />
-        <StyleInclude Source="avares://Ursa.Themes.Semi/Index.axaml"/>
+        <!-- 先引用Semi基础主题 -->
+        <semi:SemiTheme Locale="zh-CN" />
+        <semi:SemiPopupAnimations />
+
+        <!-- 然后引用Ursa的Semi主题 -->
+        <u-semi:SemiTheme Locale="zh-CN" />
     </Application.Styles>
 </Application>
 ```
