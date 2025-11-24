@@ -3,6 +3,7 @@
 
 # But include specific files
 !.gitignore
+!README.md
 !*_控件详细样式分析报告.md
 
 # Ignore everything else
